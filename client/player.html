@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FC Barcelona - Моя статистика</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/player.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">FC Barcelona - Моя статистика</h1>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Главная</a>
+                    <div class="user-info" id="userInfo">
+                        <span id="userEmail"></span>
+                        <button class="btn btn-outline" onclick="logout()">Выход</button>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="player-main">
+        <div class="container">
+            <div id="loadingMessage" class="loading-message">Загрузка данных...</div>
+            
+            <div id="playerContent" style="display: none;">
+                <div class="player-info-section">
+                    <h2 id="playerName" class="player-name"></h2>
+                    <div class="player-basic-info" id="playerBasicInfo"></div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3 class="section-title">Анализ сильных и слабых сторон</h3>
+                    
+                    <div class="overall-rating">
+                        <div class="rating-circle">
+                            <span id="overallRating">0</span>
+                        </div>
+                        <p class="rating-label">Общий рейтинг</p>
+                    </div>
+
+                    <div class="strengths-weaknesses">
+                        <div class="strengths-box">
+                            <h4>Сильные стороны</h4>
+                            <div id="strengthsList" class="stats-list"></div>
+                        </div>
+                        
+                        <div class="weaknesses-box">
+                            <h4>Слабые стороны</h4>
+                            <div id="weaknessesList" class="stats-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="stats-breakdown">
+                        <h4>Детальная статистика</h4>
+                        <div id="statsBreakdown" class="stats-grid"></div>
+                    </div>
+                </div>
+
+                <div class="injuries-section">
+                    <h3 class="section-title">История травм</h3>
+                    <div id="injuriesList" class="injuries-list">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/player.js"></script>
+</body>
+</html>
